@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSINT Leak Monitor</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Panel -->
+        <header class="header-panel">
+            <div class="header-left">
+                <i data-lucide="shield-alert" class="logo-icon text-accent"></i>
+                <h1 class="logo-text">OSINT Leak Monitor</h1>
+            </div>
+            <div class="header-center">
+                <form id="scan-form" class="search-bar">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="domain-input" placeholder="Enter target domain (e.g., targetcompany.com)" required autocomplete="off">
+                    <button type="submit" class="scan-btn">Initiate Scan</button>
+                </form>
+            </div>
+            <div class="header-right">
+                <div class="risk-score-container">
+                    <span class="risk-label">Exposure Risk</span>
+                    <div class="risk-gauge">
+                        <div class="risk-gauge-fill" id="risk-fill" style="width: 0%; background-color: var(--color-success);"></div>
+                    </div>
+                    <span class="risk-value" id="risk-value">0/100</span>
+                </div>
+                <button id="settings-btn" class="settings-btn" title="API Settings">
+                    <i data-lucide="settings"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <main class="main-grid">
+            <!-- 1. Domain & Infrastructure Exposure Tree -->
+            <section class="card span-2-col">
+                <div class="card-header">
+                    <i data-lucide="network"></i>
+                    <h2>Infrastructure Exposure Map</h2>
+                </div>
+                <div class="card-content">
+                    <div class="network-grid" id="network-map">
+                        <div class="empty-state">
+                            <i data-lucide="activity" class="pulse-icon"></i>
+                            <p>Awaiting target domain to begin mapping...</p>
+                        </div>
+                        <!-- Dynamic content will be injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Code/Credential Leak Sync -->
+            <section class="card">
+                <div class="card-header">
+                    <i data-lucide="file-key-2"></i>
+                    <h2>Credential Leaks</h2>
+                </div>
+                <div class="card-content no-padding">
+                    <div class="table-container">
+                        <table class="leak-table">
+                            <thead>
+                                <tr>
+                                    <th>Source</th>
+                                    <th>Exposed String</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaks-body">
+                                <tr>
+                                    <td colspan="2" class="empty-state-small">No leaks detected yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Employee Social / Phishing Footprint -->
+            <section class="card">
+                <div class="card-header">
+                    <i data-lucide="users"></i>
+                    <h2>Top Phishing Vectors</h2>
+                </div>
+                <div class="card-content">
+                    <ul class="persona-list" id="persona-list">
+                        <li class="empty-state-small">No personas mapped.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Utility Drawer -->
+        <footer class="bottom-drawer">
+            <div class="drawer-header">
+                <i data-lucide="terminal"></i>
+                <h3>Live Recon Scan Output</h3>
+                <div class="status-indicator" id="scan-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Idle</span>
+                </div>
+            </div>
+            <div class="log-view" id="log-view">
+                <div class="log-entry system">System initialized. Awaiting target parameters...</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i data-lucide="key"></i> API Configuration</h2>
+                <button id="close-modal" class="close-btn"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Configure your API keys for live OSINT scans. These are stored securely in your browser's local storage and never sent anywhere else.</p>
+                <form id="settings-form">
+                    <div class="form-group">
+                        <label for="github-key">GitHub Personal Access Token</label>
+                        <input type="password" id="github-key" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+                        <span class="form-hint">Used to search for exposed credentials in repositories.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="hunter-key">Hunter.io API Key</label>
+                        <input type="password" id="hunter-key" placeholder="xxxxxxxxxxxxxxxxxxxx">
+                        <span class="form-hint">Used to discover high-value target personas.</span>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="save-btn">Save Keys</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
